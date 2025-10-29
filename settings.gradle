@@ -1,0 +1,7 @@
+include ':app'
+rootProject.name='MiMiDm'
+
+include ':LibControll'
+//include ':mylibrary'
+
+

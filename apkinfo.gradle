@@ -1,0 +1,100 @@
+android {
+  def config = rootProject.ext.android
+  compileSdkVersion rootProject.ext.android['compileSdkVersion']
+
+  defaultConfig {
+    minSdkVersion rootProject.ext.android['minSdkVersion']
+    targetSdkVersion rootProject.ext.android['targetSdkVersion']
+    versionCode getCurrentDateAsVersionCode()
+    versionName getCurrentDateAsVersionName()
+    flavorDimensions "factory"
+  }
+  signingConfigs {
+    release {
+      storeFile file("${rootDir}/24platform.keystore")
+      storePassword "hht2020"
+      keyAlias "mykey"
+      keyPassword "hht2020"
+    }
+  }
+  productFlavors {
+    minidm {
+      signingConfig  signingConfigs.release
+      buildConfigField "int", "plfCode", "02"
+      buildConfigField "boolean", "isSystem", "true"
+      buildConfigField "int", "channelType", "05"
+    }
+    project.afterEvaluate {
+      android.applicationVariants.all { variant ->
+        String variantName = variant.name.capitalize()
+
+        def processManifestTask = project.tasks.getByName("process${variantName}Manifest")
+        println(processManifestTask.getName())
+        processManifestTask.doLast { pmt ->
+          String manifestPath = variant.outputs[0].getProcessResourcesProvider().get().manifestFile
+          def manifestContent = file(manifestPath).getText()
+          file(manifestPath).write(manifestContent)
+        }
+      }
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_11
+    targetCompatibility JavaVersion.VERSION_11
+  }
+
+
+ // productFlavors
+  buildTypes {
+    release {
+      minifyEnabled false
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+          'proguard-rules.pro'
+      buildConfigField "String", "buildTime", "\"${buildTime()}\""
+      buildConfigField "String", "buildType", "\"R\""
+
+      applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+          if (!variant.buildType.isDebuggable()) {
+            outputFileName = APK_NAME +  "_${variant.versionName}" +
+                "_${variant.flavorName}" +
+               "_${releaseTime()}.apk"
+          }
+        }
+      }
+    }
+    debug {
+      minifyEnabled false
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+      buildConfigField "String", "buildTime", "\"${buildTime()}\""
+      buildConfigField "String", "buildType", "\"D\""
+    }
+  }
+
+  lintOptions {
+    disable 'InvalidPackage'
+    disable "ResourceType"
+    abortOnError false
+    checkReleaseBuilds false
+    disable 'GoogleAppIndexingWarning'
+  }
+}
+
+def static buildTime() {
+  return new Date().format("yyMMdd", TimeZone.getTimeZone("GMT+8"))
+}
+
+def static releaseTime() {
+  return new Date().format("yyyyMMddHHmm", TimeZone.getTimeZone("GMT+08:00"))
+}
+
+def getCurrentDateAsVersionCode() {
+  def date = new Date()
+  return date.format('yyMMdd').toInteger()
+}
+
+def getCurrentDateAsVersionName() {
+  def date = new Date()
+  return date.format('yy.MM.dd')
+}

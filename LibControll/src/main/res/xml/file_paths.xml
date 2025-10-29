@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Sample data extraction rules file; uncomment and customize as necessary.
+   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   for details.
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- 外部存储根目录 -->
+  <external-path name="external_storage_root" path="." />
+  <!-- Download目录 -->
+  <external-path name="downloads" path="Download/" />
+  <!-- 应用外部文件目录 -->
+  <external-files-path name="external_files" path="." />
+  <!-- 应用缓存目录 -->
+  <external-cache-path name="external_cache" path="." />
+  <!-- 内部文件目录 -->
+  <files-path name="internal_files" path="." />
+  <!-- 内部缓存目录 -->
+  <cache-path name="internal_cache" path="." />
+</paths>

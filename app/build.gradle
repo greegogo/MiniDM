@@ -1,0 +1,52 @@
+apply plugin: 'com.android.application'
+apply from: '../apkinfo.gradle'
+apply plugin: 'org.jetbrains.kotlin.android'
+def libs = rootProject.ext.dependencies
+android {
+
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+    defaultConfig {
+        applicationId "com.test.demo"
+        multiDexEnabled true
+    }
+
+}
+repositories {
+    flatDir {
+        dirs 'libs/'
+    }
+}
+
+dependencies {
+    implementation libs["multidex"]
+    implementation libs["annotations"]
+//    implementation 'com.jakewharton.timber:timber:4.7.1'
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation ('androidx.core:core-ktx:1.8.0')
+    implementation('androidx.appcompat:appcompat:1.0.0')
+    //  implementation 'com.google.android.material:material:1.10.0'
+    implementation 'com.github.bumptech.glide:glide:4.8.0'
+    implementation 'com.google.android.exoplayer:exoplayer-core:2.17.1'
+    implementation 'com.google.android.exoplayer:exoplayer-ui:2.17.1'
+    // DASH 支持
+    implementation 'com.google.android.exoplayer:exoplayer-dash:2.17.1'
+    // HLS 支持
+    implementation 'com.google.android.exoplayer:exoplayer-hls:2.17.1'
+    // SmoothStreaming 支持
+    //    implementation 'com.google.android.exoplayer:exoplayer-smoothstreaming:2.19.1'
+    //    // RTMP/RTSP 支持
+    //    implementation 'com.google.android.exoplayer:exoplayer-rtsp:2.19.1'
+    // 使用 OkHttp 作为数据源
+//    implementation 'com.google.android.exoplayer:extension-okhttp:2.17.1'
+
+    implementation("com.github.bmelnychuk:atv:1.2.+")
+
+    //   implementation fileTree(dir:'libs',includes:['*.aar'])
+   implementation(name: 'LibControll-release', ext: 'aar')
+
+    implementation ("com.hivemq:hivemq-mqtt-client-shaded:1.3.6")
+
+}
+

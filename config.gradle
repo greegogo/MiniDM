@@ -1,0 +1,132 @@
+ext {
+  android = [
+      compileSdkVersion: 34,
+      minSdkVersion: 24,
+      targetSdkVersion: 34,
+  ]
+
+  dependVersion = [androidx: "1.0.0"]
+
+  dependencies = [
+      "legacy-support": "androidx.legacy:legacy-support-v4:${dependVersion.androidx}",
+      "appcompat": "androidx.appcompat:appcompat:${dependVersion.androidx}",
+      "design": "com.google.android.material:material:${dependVersion.androidx}",
+      "recyclerview": "androidx.recyclerview:recyclerview:${dependVersion.androidx}",
+      "cardview": "androidx.cardview:cardview:${dependVersion.androidx}",
+      "annotations": "androidx.annotation:annotation:${dependVersion.androidx}",
+      "viewpager": "androidx.viewpager:viewpager:${dependVersion.androidx}",
+      "lifecycle-common": "android.arch.lifecycle:common:2.0.0",
+      "vector-drawable": "androidx.vectordrawable:vectordrawable-animated:${dependVersion.androidx}",
+
+      //leakcanary
+      "leakcanary": "com.squareup.leakcanary:leakcanary-android:1.6.3",
+      "leakcanary-no": "com.squareup.leakcanary:leakcanary-android-no-op:1.6.3",
+
+      //http
+      "retrofit2": "com.squareup.retrofit2:retrofit:2.3.0",
+      "logging-interceptor": "com.squareup.okhttp3:logging-interceptor:3.8.0",
+      "converter-scalars": "com.squareup.retrofit2:converter-scalars:2.1.0",
+      "converter-gson": "com.squareup.retrofit2:converter-gson:2.1.0",
+      "converter-fastjson": "org.ligboy.retrofit2:converter-fastjson-android:2.1.0",
+      "adapter-rxjava2": "com.squareup.retrofit2:adapter-rxjava2:2.2.0",
+      "rxerrorhandler2": "me.jessyan:rxerrorhandler:2.1.0",
+      //httpcache
+      //            "rxCache"             : "com.github.VictorAlbertos.RxCache:runtime:1.8.0-2.x",
+      //            "Jolyglot-gson"       : "com.github.VictorAlbertos.Jolyglot:gson:0.0.3",
+
+
+      //rxjava
+      "rxjava2": "io.reactivex.rxjava2:rxjava:2.2.0",
+      "rxandroid2": "io.reactivex.rxjava2:rxandroid:2.1.1",
+      "rxbinding2": "com.jakewharton.rxbinding2:rxbinding:2.0.0",
+      "rxlifecycle2": "com.trello.rxlifecycle2:rxlifecycle:2.2.1",
+      "rxlifecomponents2": "com.trello.rxlifecycle2:rxlifecycle-components:2.2.1",
+      "rxcache2": "com.github.VictorAlbertos.RxCache:runtime:1.8.3-2.x",
+      "rxcache-jolyglot-gson": "com.github.VictorAlbertos.Jolyglot:gson:0.0.4",
+
+      //dagger
+      "dagger2": "com.google.dagger:dagger:2.15",
+      "dagger2-compiler": "com.google.dagger:dagger-compiler:2.15",
+
+      //ui
+      "constraint-layout": "com.android.support.constraint:constraint-layout:1.1.3",
+      "fragmentation": "me.yokeyword:fragmentation:1.2.4",
+      "butterknife": "com.jakewharton:butterknife:10.2.0",
+      "butterknife-compiler": "com.jakewharton:butterknife-compiler:10.2.0",
+      "ultra-ptr": "in.srain.cube:ultra-ptr:1.0.11",
+      "bottom-bar": "com.roughike:bottom-bar:2.3.1",
+      "BaseAdapterHelper": "com.github.CymChad:BaseRecyclerViewAdapterHelper:2.9.24",
+      "glide": "com.github.bumptech.glide:glide:4.8.0",
+      "glide-compiler": "com.github.bumptech.glide:compiler:4.8.0",
+      "fresco": 'com.facebook.fresco:fresco:1.11.0',
+      "banner": "com.youth.banner:banner:1.4.9",
+      "viewanimator": "com.github.florent37:viewanimator:1.0.5",
+      "tablayout": "com.flyco.tablayout:FlycoTabLayout_Lib:2.1.2@aar",
+      "FlycoDialog": "com.flyco.dialog:FlycoDialog_Lib:1.3.2@aar",
+      "richtext": "com.zzhoujay.richtext:richtext:2.5.2",
+      "transformations": "jp.wasabeef:glide-transformations:2.0.2",
+      "PhotoView": "com.github.chrisbanes:PhotoView:2.1.2",
+      "videoplayer": "fm.jiecao:jiecaovideoplayer:5.7",
+      "lottie": "com.airbnb.android:lottie:2.1.0",
+      "progressbar": "me.zhanghai.android.materialprogressbar:library:1.4.1",
+      "transitionhelper": "me.immortalz:transitionhelper:1.0.6",
+      "swipebacklayout": "cn.bingoogolapple:bga-swipebacklayout:1.1.0@aar",
+      "gif-drawable-nodpi": "pl.droidsonroids.gif:android-gif-drawable-nodpi:1.2.8",
+      "RCLayout": "com.gcssloop.widget:rclayout:1.6.0",
+      "BaseRecyclerView": 'com.github.CymChad:BaseRecyclerViewAdapterHelper:2.9.38',
+      "vlayout": 'com.alibaba.android:vlayout:1.2.16@aar',
+      "SmartRefreshLayout": 'com.scwang.smartrefresh:SmartRefreshLayout:1.1.0-alpha-14',
+      "rclayout": 'com.gcssloop.widget:rclayout:1.8.1',
+
+      //Event
+      "eventbus": "org.greenrobot:eventbus:3.1.1",
+      "autosize": "com.hht.library:autosize:1.2.2",
+
+      //db
+      "greendao": "org.greenrobot:greendao:3.2.2",
+      "litepal": "org.litepal.android:core:1.5.1",
+      "retrolambda": "me.tatarka:gradle-retrolambda:3.7.0",
+
+      "gson": "com.google.code.gson:gson:2.8.5",
+      "fastjson": "com.alibaba:fastjson:1.1.68.android",
+      "multidex": 'androidx.multidex:multidex:2.0.0',
+      "retrofit-url-manager": "me.jessyan:retrofit-url-manager:1.3.0",
+
+      "logger": "com.orhanobut:logger:2.2.0",
+      "timber": "com.jakewharton.timber:timber:4.7.1",
+      "upgrade": 'com.cibnos.lib:upgrade:1.3.1',
+      "corelib": 'com.cibnos.lib:corelib:1.8.0',
+
+      "dkplayer-java": 'com.github.dueeeke.dkplayer:dkplayer-java:2.5.3',
+      "dkplayer-armv7a": 'com.github.dueeeke.dkplayer:dkplayer-armv7a:2.5.3',
+
+      "exo-player": 'com.google.android.exoplayer:exoplayer:2.9.0',
+      "zxing": 'com.google.zxing:zxing-parent:3.3.3',
+      //umeng
+      "umeng-push": 'com.umeng.sdk:push:4.2.0', //umeng 推送
+      "umeng-push-common": 'com.umeng.sdk:common:latest.integration', //umeng推送依赖库
+      "umeng-push-utdid": 'com.umeng.sdk:utdid:1.1.5.3', //umeng推送依赖库
+      "umeng-analytics": 'com.umeng.sdk:analytics:7.5.3', //umeng 统计
+
+      "expiring-map": 'net.jodah:expiringmap:0.5.7',
+
+      //RePlugin
+      "re_plugin_lib": 'com.qihoo360.replugin:replugin-plugin-lib:2.3.1',
+      "re_plugin_host_lib": 'com.qihoo360.replugin:replugin-host-lib:2.3.1',
+
+      "okdownload_core": "com.liulishuo.okdownload:okdownload:1.0.4-SNAPSHOT",
+      "okdownload_sqlite": "com.liulishuo.okdownload:sqlite:1.0.4-SNAPSHOT",
+      "okdownload_ok": "com.liulishuo.okdownload:okhttp:1.0.4-SNAPSHOT",
+      "andromeda": "org.qiyi.video.svg:core:1.1.8",
+      "map_location": "com.amap.api:location:latest.integration",
+      "volley": "com.mcxiaoke.volley:library:1.0.19+",
+      "bugly": 'com.tencent.bugly:crashreport_upgrade:latest.release',
+      //MQTT
+      "mqtt": "org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.1.0",
+      "mqtt_service": "org.eclipse.paho:org.eclipse.paho.android.service:1.1.1",
+      "andromeda_core": "com.hht.central:andromeda:1.1.17",
+      "common": "com.hht.library:common:1.1.11",
+      "ShadowLayout": "com.github.lihangleo2:ShadowLayout:3.3.3",
+  ]
+}
+

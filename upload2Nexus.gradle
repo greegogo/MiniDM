@@ -1,0 +1,55 @@
+
+// 移除旧的maven插件，使用官方推荐的maven-publish插件
+apply plugin: 'maven-publish'
+
+// 配置发布任务
+afterEvaluate {
+    publishing {
+        publications {
+            // 定义发布名称为release
+            release(MavenPublication) {
+                // 从release组件获取发布内容（Android库会自动处理AAR）
+                from components.release
+
+                // Maven坐标配置（与原配置保持一致）
+                groupId = "com.controller.lib"  // 唯一标识
+                artifactId = "ControllerDM"             // 项目名称
+                version = "1.1.2"                // 版本号
+                // 修复重复dependencies标签的问题
+                pom.withXml {
+                    // 先查找是否已有dependencies节点
+                    def dependenciesNode = asNode().dependencies[0]
+
+                    // 如果没有，才创建新的dependencies节点
+                    if (dependenciesNode == null) {
+                        dependenciesNode = asNode().appendNode('dependencies')
+                    }
+
+                    // 遍历依赖并添加到dependencies节点
+                    configurations.implementation.allDependencies.each { dependency ->
+                        def excludeGroups = ['androidx.core','org.jetbrains.kotlinx', 'com.squareup.okhttp3',
+                        'com.liulishuo.okdownload','com.squareup.retrofit2','org.jetbrains.kotlin']
+                        if (dependency.group && dependency.name && dependency.version
+                            && !dependency.group.startsWith("project :")
+                            && dependency.name != "unspecified"
+                            && !excludeGroups.contains(dependency.group)) { // 跳过需排除的组
+                            def dependencyNode = dependenciesNode.appendNode('dependency')
+                            dependencyNode.appendNode('groupId', dependency.group)
+                            dependencyNode.appendNode('artifactId', dependency.name)
+                            dependencyNode.appendNode('version', dependency.version)
+                            dependencyNode.appendNode('scope', 'implementation')
+                        }
+                    }
+                }
+            }
+        }
+
+        repositories {
+            maven {
+                // 本地仓库路径，与原配置的../repository保持一致
+                url = uri('../repository')
+            }
+        }
+    }
+}
+
